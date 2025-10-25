@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Bolas Caindo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="score-board">
+            <h1>🎮 Jogo de Bolas</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">Dinheiro:</span>
+                    <span class="value" id="money">R$ 0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Vidas:</span>
+                    <span class="value" id="lives">❤️ 10</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Reserva:</span>
+                    <span class="value" id="reserve">R$ 0</span>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="depositBtn" class="btn-secondary">💰 Depositar na Reserva</button>
+                <button id="buyLifeBtn" class="btn-secondary">❤️ Comprar Vida (R$ 200)</button>
+            </div>
+            <button id="startBtn" class="btn">Iniciar Jogo</button>
+        </div>
+        
+        <div id="gameArea" class="game-area">
+            <div id="player" class="player"></div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Como Jogar:</h3>
+            <p>🔴 <strong>Vermelho:</strong> Perde 1 vida</p>
+            <p>🔵 <strong>Azul:</strong> Ganha dinheiro (+R$ 10)</p>
+            <p>🟡 <strong>Amarelo:</strong> Surpresa! Pode ganhar ou perder</p>
+            <p>💰 <strong>Reserva:</strong> Guarde dinheiro com segurança</p>
+            <p>❤️ <strong>Comprar Vida:</strong> R$ 200 cada (com 3 vidas ou menos)</p>
+            <p>Use as setas ← → ou toque na tela para mover</p>
+        </div>
+    </div>
+
+    <!-- Modal de Depósito -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <h2>💰 Depositar na Reserva</h2>
+            <p>Dinheiro disponível: <strong id="availableMoney">R$ 0</strong></p>
+            <input type="number" id="depositAmount" placeholder="Quanto deseja depositar?" min="0">
+            <div class="modal-buttons">
+                <button id="confirmDeposit" class="btn">Confirmar</button>
+                <button id="cancelDeposit" class="btn-cancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
